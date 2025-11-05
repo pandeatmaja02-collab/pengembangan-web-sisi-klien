@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Program Kasir Sederhana</title>
+    <style>
+        
+    </style>
+</head>
+<body>
+    <h2>Program Kasir Sederhana</h2>
+    
+    <div class="input-group">
+        <label>Harga Barang:</label>
+        <input type="number" id="harga" placeholder="Masukkan harga">
+    </div>
+    
+    <div class="input-group">
+        <label>Jumlah:</label>
+        <input type="number" id="jumlah" placeholder="Masukkan jumlah">
+    </div>
+    
+    <button onclick="hitungTotal()">Hitung Total</button>
+    
+    <div id="hasil"></div>
+
+    <script>
+        function hitungTotal() {
+            const harga = parseFloat(document.getElementById('harga').value) || 0;
+            const jumlah = parseInt(document.getElementById('jumlah').value) || 0;
+            const hasil = document.getElementById('hasil');
+            
+            if(harga <= 0 || jumlah <= 0) {
+                hasil.innerHTML = 'Masukkan harga dan jumlah yang valid';
+                return;
+            }
+
+            const totalBelanja = harga * jumlah;
+            let diskon = 0;
+            let totalBayar = totalBelanja;
+
+            if(totalBelanja > 100000) {
+                diskon = totalBelanja * 0.1;
+                totalBayar = totalBelanja - diskon;
+            }
+
+            hasil.innerHTML = `
+                <p>Total Belanja: Rp ${totalBelanja.toLocaleString()}</p>
+                <p>Diskon (10%): Rp ${diskon.toLocaleString()}</p>
+                <p><strong>Total Bayar: Rp ${totalBayar.toLocaleString()}</strong></p>
+            `;
+        }
+
+    
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if(e.key === 'Enter') {
+                    hitungTotal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

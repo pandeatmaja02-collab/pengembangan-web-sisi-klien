@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Cek Ganjil Genap</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            padding: 5px;
+            margin: 10px;
+        }
+        #hasil {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Cek Bilangan Ganjil atau Genap</h2>
+
+    <input type="number" id="angka" placeholder="Masukkan angka">
+    <br>
+    <button onclick="cekAngka()">Cek</button>
+    
+    <div id="hasil"></div>
+
+    <script>
+        function cekAngka() {
+            const angka = document.getElementById('angka').value;
+            const hasil = document.getElementById('hasil');
+            
+            if(angka === '') {
+                hasil.textContent = 'Silakan masukkan angka';
+                return;
+            }
+
+            if(angka % 2 === 0) {
+                hasil.textContent = angka + ' adalah bilangan GENAP';
+            } else {
+                hasil.textContent = angka + ' adalah bilangan GANJIL';
+            }
+        }
+
+        // Tambah event listener untuk tombol Enter
+        document.getElementById('angka').addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') {
+                cekAngka();
+            }
+        });
+    </script>
+</body>
+</html>

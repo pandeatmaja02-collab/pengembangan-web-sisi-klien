@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Input Data Mahasiswa</title>
+  
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>Input Data Mahasiswa</h1>
+
+    <form id="mhsForm">
+      <div class="row">
+        <div class="field">
+          <label for="nim">NIM</label>
+          <input id="nim" name="nim" type="text" required placeholder="2400xxxxx" />
+        </div>
+        <div class="field">
+          <label for="nama">Nama</label>
+          <input id="nama" name="nama" type="text" required placeholder="Nama lengkap" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Gender</label>
+          <div class="radios">
+            <label><input type="radio" name="gender" value="Laki-laki" required> Laki-laki</label>
+            <label><input type="radio" name="gender" value="Perempuan"> Perempuan</label>
+            <label><input type="radio" name="gender" value="Lainnya"> Lainnya</label>
+            <label></label><input type="radio" name="gender" value="Tidak ingin menyebutkan"> Tidak ingin menyebutkan</label>
+            <label></label><input type="radio" name="gender" value="Rahasia"> Rahasia</label>   
+            <label></label><input type="radio" name="gender" value="Tidak ada"> Tidak ada</label>
+        </div>
+
+        <div class="field">
+          <label for="kota">Tempat Lahir (Kota)</label>
+          <select id="kota" name="kota" required>
+            <option value="">-- Pilih kota --</option>
+            <option>Jakarta</option>
+            <option>Bandung</option>
+            <option>Surabaya</option>
+            <option>Yogyakarta</option>
+            <option>Medan</option>
+            <option>Semarang</option>
+            <option>Makassar</option>
+            <option>Denpasar</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="tgl">Tanggal Lahir</label>
+          <input id="tgl" name="tgl" type="date" required />
+        </div>
+
+        <div class="field">
+          <label for="hp">No. HP</label>
+          <input id="hp" name="hp" type="tel" placeholder="08xx-xxxx-xxxx" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field" style="flex:2">
+          <label for="alamat">Alamat</label>
+          <textarea id="alamat" name="alamat" rows="2" placeholder="Alamat lengkap"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="email@contoh.com" />
+        </div>
+
+        <div class="field">
+          <label for="hobi">Hobi</label>
+          <select id="hobi" name="hobi">
+            <option value="">-- Pilih hobi --</option>
+            <option>Membaca</option>
+            <option>Olahraga</option>
+            <option>Musik</option>
+            <option>Travelling</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary">Tambahkan</button>
+        <button type="reset" class="ghost">Reset</button>
+      </div>
+    </form>
+
+    <table id="dataTable" aria-label="Tabel data mahasiswa">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>NIM</th>
+          <th>Nama</th>
+          <th>Gender</th>
+          <th>Tempat Lahir</th>
+          <th>Tgl Lahir</th>
+          <th>Alamat</th>
+          <th>No. HP</th>
+          <th>Email</th>
+          <th>Hobi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- rows will be appended here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    (function(){
+      const form = document.getElementById('mhsForm');
+      const tbody = document.querySelector('#dataTable tbody');
+      let counter = 0;
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        // ambil nilai
+        const nim = form.nim.value.trim();
+        const nama = form.nama.value.trim();
+        const gender = form.gender.value;
+        const kota = form.kota.value;
+        const tgl = form.tgl.value;
+        const alamat = form.alamat.value.trim();
+        const hp = form.hp.value.trim();
+        const email = form.email.value.trim();
+        const hobi = form.hobi.value;
+
+        if(!nim || !nama || !gender || !kota || !tgl){
+          alert('Lengkapi field yang wajib (NIM, Nama, Gender, Kota, Tgl Lahir).');
+          return;
+        }
+
+        counter++;
+        const tr = document.createElement('tr');
+        tr.innerHTML = [
+          `<td>${counter}</td>`,
+          `<td>${escapeHtml(nim)}</td>`,
+          `<td>${escapeHtml(nama)}</td>`,
+          `<td>${escapeHtml(gender)}</td>`,
+          `<td>${escapeHtml(kota)}</td>`,
+          `<td>${escapeHtml(tgl)}</td>`,
+          `<td>${escapeHtml(alamat)}</td>`,
+          `<td>${escapeHtml(hp)}</td>`,
+          `<td>${escapeHtml(email)}</td>`,
+          `<td>${escapeHtml(hobi)}</td>`
+        ].join('');
+        tbody.appendChild(tr);
+        form.reset();
+      });
+
+      // simple escape to avoid HTML injection
+      function escapeHtml(s){
+        if(!s) return '';
+        return s.replace(/[&<>"']/g, function(ch){
+          return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
